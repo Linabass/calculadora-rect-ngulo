@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Area - Rectangulo</title>
+
+  <!-- estilos basicos de la pagina -->
+  <style>
+    body {
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .caja {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      width: 400px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    p {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .formula {
+      background-color: #eaf4fb;
+      border-left: 4px solid #3498db;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #2c3e50;
+      margin: 16px 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #3498db;
+      color: white;
+      font-size: 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #resultado {
+      margin-top: 18px;
+      padding: 12px;
+      background-color: #eafaf1;
+      border-radius: 5px;
+      font-size: 16px;
+      color: #1e8449;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="caja">
+
+    <h1>Calculadora de Área</h1>
+    <h2 style="font-size:17px; color:#3498db; text-align:center;">Rectángulo</h2>
+
+    <!-- datos del estudiante -->
+    <div style="text-align:center; margin-bottom:16px; font-size:13px; color:#888;">
+      <p style="margin:2px 0;">Lina Valeria Ruge Acosta</p>
+      <p style="margin:2px 0;">Ficha: 3466160</p>
+      <p style="margin:2px 0;">Desarrollo Multimedia y Web</p>
+    </div>
+
+    <!-- Definicion de la figura -->
+    <p>
+      El <strong>rectángulo</strong> es una figura plana que tiene cuatro lados,
+      cuatro ángulos rectos (90°) y sus lados opuestos son iguales y paralelos.
+    </p>
+
+    <!-- Formula del area -->
+    <div class="formula">
+      <strong>Fórmula:</strong> Área = base × altura
+    </div>
+
+    <!-- Campos para ingresar las medidas -->
+    <label for="base">Base (metros):</label>
+    <input type="number" id="base" placeholder="Ej: 5" min="0">
+
+    <label for="altura">Altura (metros):</label>
+    <input type="number" id="altura" placeholder="Ej: 3" min="0">
+
+    <button onclick="calcularArea()">Calcular área</button>
+
+    <!-- Aqui aparece el resultado -->
+    <div id="resultado"></div>
+
+  </div>
+
+  <script>
+    // funcion para calcular el area del rectangulo
+    function calcularArea() {
+
+      // tomo los valores que el usuario escribio
+      var base = parseFloat(document.getElementById("base").value);
+      var altura = parseFloat(document.getElementById("altura").value);
+
+      // verifico que los valores sean validos
+      if (isNaN(base) || isNaN(altura) || base <= 0 || altura <= 0) {
+        alert("Por favor ingresa valores validos mayores a 0.");
+        return;
+      }
+
+      // calculo el area con la formula
+      var area = base * altura;
+
+      // muestro el resultado en pantalla
+      var divResultado = document.getElementById("resultado");
+      divResultado.style.display = "block";
+      divResultado.innerHTML = "El área del rectángulo es: <strong>" + area.toFixed(2) + " m²</strong>";
+    }
+  </script>
+
+</body>
+</html>
